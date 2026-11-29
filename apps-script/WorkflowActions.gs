@@ -71,18 +71,31 @@ function invitationPreview_(stage) {
     const address = text_(meta.email);
     let state = stored || 'PENDENTE';
     try { singleEmail_(address); } catch (error) { state = 'E-MAIL INVÁLIDO'; }
-    const dates = meta.form === 'CC-INTEGRADA'
-      ? 'Andamento: ' + meta.previaDate + ' às ' + meta.previaTime + '\nDefesa: ' + meta.date + ' às ' + meta.time
-      : 'Data: ' + meta.date + ' às ' + meta.time;
+    const course = meta.form === 'SI-FINAL' ? 'Sistemas de Informação' : 'Ciência da Computação';
+    const formLabel = {
+      'CC-INTEGRADA': 'Ficha de avaliação',
+      'CC-PREVIA': 'Ficha de avaliação de andamento',
+      'CC-FINAL': 'Ficha de avaliação de defesa',
+      'SI-FINAL': 'Ficha de avaliação de defesa'
+    }[meta.form];
     messages.push({
       id: row[C['ID convite']],
       recipient: address,
-      subject: FORMS[meta.form].label + ' — ' + meta.studentName,
-      body: 'Olá, ' + meta.professorName + ',\n\n' +
-        'Segue o link para a ficha de avaliação do trabalho de ' + meta.studentName +
-        (meta.title ? ' (“' + meta.title + '”)' : '') + '.\n\n' + dates +
-        (meta.form !== 'CC-PREVIA' && meta.location ? '\nLocal ou plataforma: ' + meta.location : '') +
-        '\n\nFicha de avaliação: ' + row[C.Convite],
+      subject: 'Avaliação de TCC – ' + meta.studentName + ' (' + course + ')',
+      body: [
+        'Olá, ' + meta.professorName + ',',
+        '',
+        'Esta é uma mensagem automática com o link para a ficha de avaliação do Trabalho de Conclusão de Curso cuja banca você integra.',
+        '',
+        'Estudante: ' + meta.studentName,
+        ...(meta.title ? ['Título: “' + meta.title + '”'] : []),
+        'Curso: ' + course + ' (UFSM)',
+        '',
+        formLabel + ':',
+        row[C.Convite],
+        '',
+        'Em caso de dúvida sobre a avaliação, você pode entrar em contato por este e-mail.'
+      ].join('\n'),
       state
     });
   }
@@ -112,7 +125,8 @@ function sendInvitationEmails(stage, revision, test) {
         MailApp.sendEmail(
           test ? testEmail : singleEmail_(message.recipient),
           (test ? '[TESTE] ' : '') + message.subject,
-          (test ? 'Destinatário previsto: ' + message.recipient + '\n\n' : '') + message.body
+          (test ? 'Destinatário previsto: ' + message.recipient + '\n\n' : '') + message.body,
+          {name: 'Andrea Schwertner Charão'}
         );
       } catch (error) {
         results.push(message.recipient + (test ? ' — falha no teste' : ' — envio a conferir'));
