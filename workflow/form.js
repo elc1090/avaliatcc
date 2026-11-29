@@ -152,7 +152,8 @@
     });
   }
   function populate(values,locked) {
-    for(const name of metadata){const val=values[name];if(val==null||val==='')continue;
+    const fields = integrated ? [...metadata, 'previaDate', 'previaTime'] : metadata;
+    for(const name of fields){const val=values[name];if(val==null||val==='')continue;
       if(name==='period'){form.querySelectorAll('input[name=period]').forEach(el=>{el.checked=el.value===String(val);if(locked)el.disabled=true;});}
       else{const el=$id(name);el.value=val;if(locked){el.readOnly=true;el.setAttribute('aria-readonly','true');}}
     }
@@ -292,7 +293,7 @@
     }
     if(invitation)window.AvaliaDialog.close();
     if(!managed){jq('.datepicker').datepicker({format:'dd/mm/yyyy',autoClose:true,i18n:{cancel:'Cancelar',clear:'Limpar',done:'Ok',months:['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],monthsShort:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],weekdays:['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],weekdaysShort:['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],weekdaysAbbrev:['D','S','T','Q','Q','S','S']}});jq('.timepicker').timepicker({twelveHour:false,autoClose:true,i18n:{cancel:'Cancelar',clear:'Limpar',done:'Ok'}});populate(Object.fromEntries(metadata.map(n=>[n,incoming.get(n)])),false);}
-    else{populate(boot,true);if(integrated){if(boot.previaDate)$id('previaDate').value=boot.previaDate;if(boot.previaTime)$id('previaTime').value=boot.previaTime;}if(integrated){jq('.datepicker').datepicker({format:'dd/mm/yyyy',autoClose:true});jq('.timepicker').timepicker({twelveHour:false,autoClose:true});}primary.textContent=integrated?integratedReviewLabel:'Revisar PDF';form.querySelectorAll('button[onclick*="copyLink"]').forEach(el=>{el.hidden=true;el.style.display='none';});installReview();if(integrated)form.querySelectorAll('[data-generate]').forEach(el=>{el.hidden=true;el.style.display='none';});message(integrated?'Convite individual · confira os dados, preencha a avaliação e revise os PDFs antes de enviar. O envio pode ser feito uma única vez.':'Convite individual · confira os dados, preencha a avaliação e revise o PDF antes de enviar. O envio pode ser feito uma única vez.');}
+    else{populate(boot,true);if(integrated){jq('.datepicker:not([readonly])').datepicker({format:'dd/mm/yyyy',autoClose:true});jq('.timepicker:not([readonly])').timepicker({twelveHour:false,autoClose:true});}primary.textContent=integrated?integratedReviewLabel:'Revisar PDF';form.querySelectorAll('button[onclick*="copyLink"]').forEach(el=>{el.hidden=true;el.style.display='none';});installReview();if(integrated)form.querySelectorAll('[data-generate]').forEach(el=>{el.hidden=true;el.style.display='none';});message(integrated?'Convite individual · confira os dados, preencha a avaliação e revise os PDFs antes de enviar. O envio pode ser feito uma única vez.':'Convite individual · confira os dados, preencha a avaliação e revise o PDF antes de enviar. O envio pode ser feito uma única vez.');}
     if(invitation)form.querySelectorAll('button[onclick*="copyLink"]').forEach(el=>el.style.display='none');
     installSignature();
     installRubrics();
