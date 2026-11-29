@@ -81,7 +81,7 @@ function invitationPreview_(stage) {
     messages.push({
       id: row[C['ID convite']],
       recipient: address,
-      subject: 'Avaliação de TCC – ' + meta.studentName + ' (' + course + ')',
+      subject: 'Avaliação de TCC – ' + meta.studentName + ' (' + course + '/UFSM)',
       body: [
         'Olá, ' + meta.professorName + ',',
         '',
