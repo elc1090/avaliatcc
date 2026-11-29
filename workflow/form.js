@@ -10,7 +10,7 @@
   const formCode = {'avaliatg-previa-cc':'CC-PREVIA','avaliatg-final-cc':'CC-FINAL','avaliatg-final-si':'SI-FINAL','avaliatg-integrada-cc':'CC-INTEGRADA'}[location.pathname.split('/').filter(Boolean).find(p=>p.startsWith('avaliatg-') && ['avaliatg-previa-cc','avaliatg-final-cc','avaliatg-final-si','avaliatg-integrada-cc'].includes(p))];
   const config = window.AVALIA_CONFIG || {};
   const metadata = ['studentName','professorName','period','date','time'];
-  const integratedReviewLabel = 'Revisar PDFs';
+  const integratedReviewLabel = 'Revisar PDF';
   const maxPdf = 5 * 1024 * 1024;
   let form, sliders, status, review, pdfPreview, reviewDownload, sendBtn, primary, canvas, ctx, preview, signatureFile;
   let signatureType = '', signatureReady = false, signatureRead = 0, drawing = false, busy = false, consumed = false;
@@ -18,7 +18,7 @@
   let revision = 0, pdfBlob = null, pdfName = '', integratedDocs = [], currentGrade=null;
   const selected = new Set();
 
-  // The original GeneratePDF.getData() uses a global signature object.
+  // The original GeneratePDF.getData() vouses a global signature object.
   // A transparent placeholder preserves the institutional PDF layout when the
   // evaluator explicitly chooses to proceed without a signature.
   const blankSignature = (()=>{const c=document.createElement('canvas');c.width=2;c.height=2;return c.toDataURL('image/png');})();
@@ -292,7 +292,7 @@
     }
     if(invitation)window.AvaliaDialog.close();
     if(!managed){jq('.datepicker').datepicker({format:'dd/mm/yyyy',autoClose:true,i18n:{cancel:'Cancelar',clear:'Limpar',done:'Ok',months:['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],monthsShort:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],weekdays:['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],weekdaysShort:['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],weekdaysAbbrev:['D','S','T','Q','Q','S','S']}});jq('.timepicker').timepicker({twelveHour:false,autoClose:true,i18n:{cancel:'Cancelar',clear:'Limpar',done:'Ok'}});populate(Object.fromEntries(metadata.map(n=>[n,incoming.get(n)])),false);}
-    else{populate(boot,true);if(integrated){if(boot.previaDate)$id('previaDate').value=boot.previaDate;if(boot.previaTime)$id('previaTime').value=boot.previaTime;}if(integrated){jq('.datepicker').datepicker({format:'dd/mm/yyyy',autoClose:true});jq('.timepicker').timepicker({twelveHour:false,autoClose:true});}primary.textContent=integrated?integratedReviewLabel:'Revisar PDF';form.querySelectorAll('button[onclick*="copyLink"]').forEach(el=>{el.hidden=true;el.style.display='none';});installReview();if(integrated)form.querySelectorAll('[data-generate]').forEach(el=>{el.hidden=true;el.style.display='none';});message(integrated?'Convite integrado · preencha as duas avaliações e revise os dois PDFs antes do envio.':'Convite individual · confira os dados e preencha a avaliação. O envio pode ser feito uma única vez.');}
+    else{populate(boot,true);if(integrated){if(boot.previaDate)$id('previaDate').value=boot.previaDate;if(boot.previaTime)$id('previaTime').value=boot.previaTime;}if(integrated){jq('.datepicker').datepicker({format:'dd/mm/yyyy',autoClose:true});jq('.timepicker').timepicker({twelveHour:false,autoClose:true});}primary.textContent=integrated?integratedReviewLabel:'Revisar PDF';form.querySelectorAll('button[onclick*="copyLink"]').forEach(el=>{el.hidden=true;el.style.display='none';});installReview();if(integrated)form.querySelectorAll('[data-generate]').forEach(el=>{el.hidden=true;el.style.display='none';});message(integrated?'Convite individual · confira os dados, preencha a avaliação e revise os PDFs antes de enviar. O envio pode ser feito uma única vez.':'Convite individual · confira os dados, preencha a avaliação e revise o PDF antes de enviar. O envio pode ser feito uma única vez.');}
     if(invitation)form.querySelectorAll('button[onclick*="copyLink"]').forEach(el=>el.style.display='none');
     installSignature();
     installRubrics();
