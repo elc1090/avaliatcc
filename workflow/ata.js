@@ -95,8 +95,9 @@
       {columns:[
         {width:88,image:ufsmCrest,fit:[76,76],alignment:'center'},
         {width:'*',alignment:'center',margin:[0,13,0,0],stack:[
-          {text:'UNIVERSIDADE FEDERAL DE SANTA MARIA',fontSize:10.5,bold:true},
-          {text:'UFSM · Trabalho de Conclusão de Curso',fontSize:10}
+          {text:'Ministério da Educação',fontSize:10.5,bold:true},
+          {text:'Universidade Federal de Santa Maria',fontSize:10.5,bold:true},
+          {text:'Centro de Tecnologia',fontSize:10.5,bold:true}
         ]},
         {width:88,text:''}
       ],margin:[0,0,0,20]},
